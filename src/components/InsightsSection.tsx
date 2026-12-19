@@ -111,7 +111,7 @@ export function InsightsSection() {
                 <span className="tabular-nums">{item.date}</span>
               </p>
 
-              <h3 className="mt-2.5 max-w-[34ch] font-serif text-[clamp(1.6rem,2.15vw,2.05rem)] leading-[1.14] font-normal tracking-[-0.015em] text-cobalt text-balance">
+              <h3 className="mt-2.5 mb-5 max-w-[34ch] font-serif text-[clamp(1.6rem,2.15vw,2.05rem)] leading-[1.14] font-normal tracking-[-0.015em] text-cobalt text-balance">
                 <a
                   href={item.linkedinUrl}
                   target="_blank"
@@ -122,12 +122,12 @@ export function InsightsSection() {
                 </a>
               </h3>
 
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-gridline pt-1.5">
                 <a
                   href={item.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.06em] whitespace-nowrap text-cobalt underline-offset-4 transition-opacity duration-200 hover:underline hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.04em] whitespace-nowrap text-cobalt underline-offset-4 transition-opacity duration-200 hover:underline hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt sm:text-[11.5px] sm:tracking-[0.06em]"
                 >
                   <span>READ ON LINKEDIN</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -136,7 +136,7 @@ export function InsightsSection() {
                 <button
                   type="button"
                   onClick={() => setActiveCertificate(item)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-[11.5px] tracking-[0.05em] whitespace-nowrap text-cobalt/75 underline-offset-4 transition-colors duration-200 hover:text-cobalt hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center font-mono text-[11px] tracking-[0.04em] whitespace-nowrap text-cobalt/75 underline-offset-4 transition-colors duration-200 hover:text-cobalt hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt sm:text-[11.5px] sm:tracking-[0.05em]"
                 >
                   VIEW CERTIFICATE
                 </button>

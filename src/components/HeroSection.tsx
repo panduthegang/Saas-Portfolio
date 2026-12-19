@@ -4,9 +4,9 @@ import { ArrowUpRight, GridCusp } from './Icons';
 
 const CAPABILITIES = [
   'UI/UX Design',
-  'Illustration',
-  'Copy Writing',
-  'Branding Design',
+  'Backend Systems',
+  'Software Dev',
+  'Web & APIs',
 ] as const;
 
 const STIPPLE_BG = '/assets/hero-stipple-bg.jpg';

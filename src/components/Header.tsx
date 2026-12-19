@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { label: 'HOME', href: '#home' },
   { label: 'ABOUT', href: '#about' },
   { label: 'CASE STUDY', href: '#case-study' },
-  { label: 'BLOGS', href: '#blogs' },
+  { label: 'INSIGHTS', href: '#blogs' },
   { label: 'CONTACT', href: `mailto:${CONTACT_EMAIL}` },
 ] as const;
 
