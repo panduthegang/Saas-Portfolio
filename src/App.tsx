@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { InsightsSection } from './components/InsightsSection';
 import { LoadingScreen } from './components/LoadingScreen';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <Header />
       <main className="flex-1">
         <HeroSection />
+        <InsightsSection />
       </main>
       <Footer />
     </div>

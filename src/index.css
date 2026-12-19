@@ -39,6 +39,16 @@
   );
 }
 
+.bg-kicker-hatch {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(0, 75, 184, 0.52) 0px,
+    rgba(0, 75, 184, 0.52) 1.5px,
+    transparent 1.5px,
+    transparent 4px
+  );
+}
+
 .availability-halo {
   box-shadow: 0 0 0 4px rgba(240, 90, 40, 0.16), 0 0 10px 1px rgba(240, 90, 40, 0.28);
 }
