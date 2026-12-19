@@ -2,10 +2,6 @@ import { useEffect, useState } from 'react';
 import { formatMumbaiTime } from '../utils/time';
 import { ArrowUpRight, GridCusp } from './Icons';
 
-interface HeroSectionProps {
-  onContactClick: () => void;
-}
-
 const CAPABILITIES = [
   'UI/UX Design',
   'Illustration',
@@ -25,7 +21,7 @@ const DESKTOP_CUSPS = [
   'left-[83.3333%]',
 ] as const;
 
-export function HeroSection({ onContactClick }: HeroSectionProps) {
+export function HeroSection() {
   const [mumbaiTime, setMumbaiTime] = useState<string>(() => formatMumbaiTime());
 
   useEffect(() => {
@@ -60,13 +56,12 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                 <br className="hidden sm:inline" /> above the noise.
               </h1>
               <div className="mt-7 lg:mt-9">
-                <button
-                  type="button"
-                  onClick={onContactClick}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-cobalt/80 bg-paper/40 px-6 py-2.5 font-mono text-[11.5px] font-medium tracking-[0.07em] whitespace-nowrap text-cobalt backdrop-blur-[1px] transition-colors duration-200 hover:bg-cobalt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+                <a
+                  href="mailto:harshsrathod959@gmail.com"
+                  className="inline-flex min-h-[44px] w-fit items-center justify-center rounded-full border border-cobalt/80 bg-paper/40 px-6 py-2.5 font-mono text-[11.5px] font-medium tracking-[0.07em] whitespace-nowrap text-cobalt backdrop-blur-[1px] transition-colors duration-200 hover:bg-cobalt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
                 >
                   CONTACT ME
-                </button>
+                </a>
               </div>
             </div>
           </article>

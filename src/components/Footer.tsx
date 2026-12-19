@@ -1,9 +1,5 @@
 import { ArrowUpRight } from './Icons';
 
-interface FooterProps {
-  onContactClick: () => void;
-}
-
 const SOCIAL_LINKS = [
   { label: 'Linkedin', href: 'https://www.linkedin.com' },
   { label: 'Twitter (X)', href: 'https://x.com' },
@@ -16,7 +12,7 @@ const MAIN_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Case Study', href: '#case-study' },
   { label: 'Blog', href: '#blogs' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: 'mailto:harshsrathod959@gmail.com' },
 ] as const;
 
 const INNER_LINKS = [
@@ -32,7 +28,7 @@ const UTILITY_LINKS = [
   { label: 'Password', href: '#password' },
 ] as const;
 
-export function Footer({ onContactClick }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-cobalt text-white">
       <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-8 sm:px-7 sm:pt-16 sm:pb-10 lg:px-9 lg:pt-[72px] lg:pb-10">
@@ -74,22 +70,12 @@ export function Footer({ onContactClick }: FooterProps) {
               <ul className="mt-6 space-y-4">
                 {MAIN_LINKS.map((item) => (
                   <li key={item.label}>
-                    {item.href === '#contact' ? (
-                      <button
-                        type="button"
-                        onClick={onContactClick}
-                        className="cursor-pointer whitespace-nowrap font-mono text-[12.5px] leading-none text-white/90 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                      >
-                        {item.label}
-                      </button>
-                    ) : (
-                      <a
-                        href={item.href}
-                        className="whitespace-nowrap font-mono text-[12.5px] leading-none text-white/90 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                      >
-                        {item.label}
-                      </a>
-                    )}
+                    <a
+                      href={item.href}
+                      className="whitespace-nowrap font-mono text-[12.5px] leading-none text-white/90 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      {item.label}
+                    </a>
                   </li>
                 ))}
               </ul>

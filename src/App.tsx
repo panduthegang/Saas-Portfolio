@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { ContactModal } from './components/ContactModal';
+import { useCallback, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { LoadingScreen } from './components/LoadingScreen';
 
 export default function App() {
-  const [contactOpen, setContactOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const handleLoadComplete = useCallback(() => {
+    setIsLoading(false);
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-paper text-cobalt">
-      <Header onContactClick={() => setContactOpen(true)} />
+      {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
+      <Header />
       <main className="flex-1">
-        <HeroSection onContactClick={() => setContactOpen(true)} />
+        <HeroSection />
       </main>
-      <Footer onContactClick={() => setContactOpen(true)} />
-
-      <ContactModal
-        open={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      <Footer />
     </div>
   );
 }

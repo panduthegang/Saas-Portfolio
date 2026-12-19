@@ -1,27 +1,18 @@
 import { Fragment, useState } from 'react';
 import { CloseIcon, MenuIcon, NavStar } from './Icons';
 
-interface HeaderProps {
-  onContactClick: () => void;
-}
+const CONTACT_EMAIL = 'harshsrathod959@gmail.com';
 
 const NAV_ITEMS = [
   { label: 'HOME', href: '#home' },
   { label: 'ABOUT', href: '#about' },
   { label: 'CASE STUDY', href: '#case-study' },
   { label: 'BLOGS', href: '#blogs' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'CONTACT', href: `mailto:${CONTACT_EMAIL}` },
 ] as const;
 
-export function Header({ onContactClick }: HeaderProps) {
+export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    if (href === '#contact') {
-      onContactClick();
-    }
-  };
 
   return (
     <header className="bg-header-stripe sticky top-0 z-40 border-b border-cobalt/8">
@@ -42,35 +33,21 @@ export function Header({ onContactClick }: HeaderProps) {
               {idx > 0 && (
                 <NavStar className="h-[7px] w-[7px] shrink-0 text-cobalt/85" />
               )}
-              {item.href === '#contact' ? (
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(item.href)}
-                  className="shrink-0 cursor-pointer whitespace-nowrap font-mono text-[11.5px] font-medium tracking-[0.06em] text-cobalt underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
-                >
-                  {item.label}
-                </button>
-              ) : (
-                <a
-                  href={item.href}
-                  className="shrink-0 whitespace-nowrap font-mono text-[11.5px] font-medium tracking-[0.06em] text-cobalt underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
-                >
-                  {item.label}
-                </a>
-              )}
+              <a
+                href={item.href}
+                className="shrink-0 whitespace-nowrap font-mono text-[11.5px] font-medium tracking-[0.06em] text-cobalt underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+              >
+                {item.label}
+              </a>
             </Fragment>
           ))}
         </nav>
 
         <a
-          href="mailto:harshsrathod959@gmail.com"
-          onClick={(e) => {
-            e.preventDefault();
-            onContactClick();
-          }}
+          href={`mailto:${CONTACT_EMAIL}`}
           className="hidden shrink-0 whitespace-nowrap font-mono text-[12px] tracking-[0.02em] text-cobalt underline-offset-4 transition-opacity duration-200 hover:underline hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt md:inline-block"
         >
-          harshsrathod959@gmail.com
+          {CONTACT_EMAIL}
         </a>
 
         <button
@@ -92,37 +69,24 @@ export function Header({ onContactClick }: HeaderProps) {
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
-                {item.href === '#contact' ? (
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item.href)}
-                    className="flex min-h-[44px] w-full cursor-pointer items-center font-mono text-[12px] font-medium tracking-[0.06em] text-cobalt transition-opacity hover:opacity-75"
-                  >
-                    {item.label}
-                  </button>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] w-full items-center font-mono text-[12px] font-medium tracking-[0.06em] text-cobalt transition-opacity hover:opacity-75"
-                  >
-                    {item.label}
-                  </a>
-                )}
+                <a
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[44px] w-full items-center font-mono text-[12px] font-medium tracking-[0.06em] text-cobalt transition-opacity hover:opacity-75"
+                >
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
           <div className="mt-3 border-t border-cobalt/10 pt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onContactClick();
-              }}
-              className="flex min-h-[44px] w-full cursor-pointer items-center font-mono text-[12px] tracking-[0.02em] text-cobalt/90 hover:underline"
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[44px] w-full items-center font-mono text-[12px] tracking-[0.02em] text-cobalt/90 hover:underline"
             >
-              harshsrathod959@gmail.com
-            </button>
+              {CONTACT_EMAIL}
+            </a>
           </div>
         </nav>
       )}
