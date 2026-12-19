@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { useCallback, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -14,15 +15,17 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-cobalt">
-      {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
-      <Header />
-      <main className="flex-1">
-        <HeroSection />
-        <ServicesSection />
-        <InsightsSection />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-screen flex-col bg-paper text-cobalt">
+        {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
+        <Header />
+        <main className="flex-1">
+          <HeroSection />
+          <ServicesSection />
+          <InsightsSection />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

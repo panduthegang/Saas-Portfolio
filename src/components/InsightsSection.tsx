@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { HACKATHON_INSIGHTS, type HackathonInsight } from '../data/insights';
 import { ArrowUpRight, CloseIcon } from './Icons';
@@ -172,75 +173,87 @@ export function InsightsSection() {
       </div>
 
       {/* Full-Resolution Certificate Lightbox */}
-      {activeCertificate && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="certificate-lightbox-title"
-          onClick={() => setActiveCertificate(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4 backdrop-blur-md sm:p-8"
-        >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-[1040px] flex-col overflow-hidden rounded-[16px] border border-gridline bg-paper shadow-2xl"
+      <AnimatePresence>
+        {activeCertificate && (
+          <motion.div
+            key="certificate-lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-lightbox-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setActiveCertificate(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4 backdrop-blur-md sm:p-8"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-gridline px-4 py-3 sm:items-start sm:gap-4 sm:px-7 sm:py-4">
-              <div className="min-w-0">
-                <p className="hidden flex-wrap items-center gap-x-2 font-mono text-[11px] tracking-[0.04em] text-cobalt/75 sm:flex">
-                  <span className="font-medium text-cobalt">
-                    {activeCertificate.award}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{activeCertificate.organizer}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{activeCertificate.date}</span>
-                </p>
-                <h3
-                  id="certificate-lightbox-title"
-                  className="truncate font-serif text-[22px] leading-tight font-normal text-cobalt sm:mt-1 sm:whitespace-normal sm:text-[26px]"
+            <motion.div
+              key={activeCertificate.id}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+              className="flex max-h-[92vh] w-full max-w-[1040px] flex-col overflow-hidden rounded-[16px] border border-gridline bg-paper shadow-2xl will-change-transform"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-gridline px-4 py-3 sm:items-start sm:gap-4 sm:px-7 sm:py-4">
+                <div className="min-w-0">
+                  <p className="hidden flex-wrap items-center gap-x-2 font-mono text-[11px] tracking-[0.04em] text-cobalt/75 sm:flex">
+                    <span className="font-medium text-cobalt">
+                      {activeCertificate.award}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{activeCertificate.organizer}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{activeCertificate.date}</span>
+                  </p>
+                  <h3
+                    id="certificate-lightbox-title"
+                    className="truncate font-serif text-[22px] leading-tight font-normal text-cobalt sm:mt-1 sm:whitespace-normal sm:text-[26px]"
+                  >
+                    <span className="sm:hidden">{activeCertificate.shortTitle}</span>
+                    <span className="hidden sm:inline">{activeCertificate.title}</span>
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveCertificate(null)}
+                  aria-label="Close certificate preview"
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gridline bg-white text-cobalt transition-colors duration-200 hover:bg-cobalt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
                 >
-                  <span className="sm:hidden">{activeCertificate.shortTitle}</span>
-                  <span className="hidden sm:inline">{activeCertificate.title}</span>
-                </h3>
+                  <CloseIcon className="h-5 w-5" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setActiveCertificate(null)}
-                aria-label="Close certificate preview"
-                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gridline bg-white text-cobalt transition-colors duration-200 hover:bg-cobalt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
-              >
-                <CloseIcon className="h-5 w-5" />
-              </button>
-            </div>
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#eef2f9] p-3 sm:p-6">
+                <CertificateImage
+                  item={activeCertificate}
+                  className="max-h-[68vh] w-auto max-w-full rounded-[8px] object-contain shadow-sm"
+                />
+              </div>
 
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#eef2f9] p-3 sm:p-6">
-              <CertificateImage
-                item={activeCertificate}
-                className="max-h-[68vh] w-auto max-w-full rounded-[8px] object-contain shadow-sm"
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-t border-gridline bg-paper px-4 py-2.5 sm:px-7 sm:py-3.5">
-              <span className="truncate font-mono text-[11px] text-cobalt/75 sm:hidden tabular-nums">
-                {activeCertificate.award} · {activeCertificate.date}
-              </span>
-              <span className="hidden font-mono text-[11.5px] text-cobalt/75 sm:inline">
-                {activeCertificate.context}
-              </span>
-              <a
-                href={activeCertificate.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.06em] whitespace-nowrap text-cobalt underline-offset-4 transition-opacity duration-200 hover:underline hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
-              >
-                <span>READ ON LINKEDIN</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex items-center justify-between gap-3 border-t border-gridline bg-paper px-4 py-2.5 sm:px-7 sm:py-3.5">
+                <span className="truncate font-mono text-[11px] text-cobalt/75 sm:hidden tabular-nums">
+                  {activeCertificate.award} · {activeCertificate.date}
+                </span>
+                <span className="hidden font-mono text-[11.5px] text-cobalt/75 sm:inline">
+                  {activeCertificate.context}
+                </span>
+                <a
+                  href={activeCertificate.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.06em] whitespace-nowrap text-cobalt underline-offset-4 transition-opacity duration-200 hover:underline hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+                >
+                  <span>READ ON LINKEDIN</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

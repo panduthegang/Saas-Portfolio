@@ -1,9 +1,19 @@
+import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { SERVICES, type ServiceItem } from '../data/services';
 
 const STIPPLE_BG = '/assets/hero-stipple-bg.jpg';
+const EASE_SILK: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const HOVER_INTENT_MS = 85;
+const TRANSITION_LOCK_MS = 280;
 
-function ServicePreviewImage({ item }: { item: ServiceItem }) {
+function ServicePreviewImage({
+  item,
+  isActive,
+}: {
+  item: ServiceItem;
+  isActive: boolean;
+}) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -30,14 +40,13 @@ function ServicePreviewImage({ item }: { item: ServiceItem }) {
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-[12px] bg-[#dce6f7]">
-      {/* Glare shimmer skeleton while loading */}
       {!isLoaded && (
         <div
           aria-hidden="true"
           className="image-shimmer absolute inset-0 z-10 h-full w-full"
         />
       )}
-      <img
+      <motion.img
         ref={imgRef}
         src={item.imageSrc}
         alt={item.imageAlt}
@@ -48,11 +57,16 @@ function ServicePreviewImage({ item }: { item: ServiceItem }) {
           setIsLoaded(true);
           setHasError(true);
         }}
-        className={`h-full w-full object-cover object-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          isLoaded
-            ? 'scale-100 opacity-100 group-hover:scale-[1.02]'
-            : 'scale-[1.02] opacity-0'
-        }`}
+        initial={false}
+        animate={{
+          opacity: isLoaded ? 1 : 0,
+          scale: isLoaded ? (isActive ? 1 : 1.035) : 1.04,
+        }}
+        transition={{
+          opacity: { duration: 0.42, ease: EASE_SILK },
+          scale: { duration: 0.56, ease: EASE_SILK },
+        }}
+        className="h-full w-full object-cover object-center will-change-transform"
       />
     </div>
   );
@@ -60,6 +74,27 @@ function ServicePreviewImage({ item }: { item: ServiceItem }) {
 
 export function ServicesSection() {
   const [activeId, setActiveId] = useState<string>('brand-identity');
+  const hoverTimerRef = useRef<number | null>(null);
+  const lockTimerRef = useRef<number | null>(null);
+  const isLockedRef = useRef<boolean>(false);
+
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  const startTransitionLock = () => {
+    isLockedRef.current = true;
+    if (lockTimerRef.current !== null) {
+      window.clearTimeout(lockTimerRef.current);
+    }
+    lockTimerRef.current = window.setTimeout(() => {
+      isLockedRef.current = false;
+      lockTimerRef.current = null;
+    }, TRANSITION_LOCK_MS);
+  };
 
   useEffect(() => {
     SERVICES.forEach((service) => {
@@ -67,7 +102,46 @@ export function ServicesSection() {
       preload.decoding = 'async';
       preload.src = service.imageSrc;
     });
+
+    return () => {
+      clearHoverTimer();
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+      }
+    };
   }, []);
+
+  const activateImmediate = (id: string) => {
+    clearHoverTimer();
+    if (id === activeId) return;
+    startTransitionLock();
+    setActiveId(id);
+  };
+
+  const handlePointerEnter = (
+    event: React.PointerEvent<HTMLElement>,
+    id: string,
+  ) => {
+    if (event.pointerType !== 'mouse') return;
+    if (!window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+      return;
+    }
+    if (id === activeId) {
+      clearHoverTimer();
+      return;
+    }
+    // Ignore accidental synthetic enter events caused by neighboring rows shifting under a stationary cursor
+    if (isLockedRef.current) {
+      return;
+    }
+
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      startTransitionLock();
+      setActiveId(id);
+      hoverTimerRef.current = null;
+    }, HOVER_INTENT_MS);
+  };
 
   return (
     <section
@@ -97,93 +171,115 @@ export function ServicesSection() {
           </p>
         </div>
 
-        {/* Right Column: Smoothly Animated 4-Item Stacked Accordion */}
-        <div className="flex flex-col">
+        {/* Right Column: Framer Motion Zero-Jitter Accordion */}
+        <div className="flex flex-col" onPointerLeave={clearHoverTimer}>
           {SERVICES.map((item, idx) => {
             const isActive = item.id === activeId;
             const panelId = `service-panel-${item.id}`;
             const triggerId = `service-trigger-${item.id}`;
 
             return (
-              <article
+              <motion.article
                 key={item.id}
-                className={`group relative overflow-hidden rounded-[14px] border bg-paper transition-[border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                onPointerEnter={(event) => handlePointerEnter(event, item.id)}
+                initial={false}
+                animate={{
+                  borderColor: isActive
+                    ? 'rgba(0, 75, 184, 0.82)'
+                    : 'rgba(227, 225, 217, 1)',
+                }}
+                transition={{ duration: 0.34, ease: EASE_SILK }}
+                className={`relative overflow-hidden rounded-[14px] border bg-paper ${
                   idx > 0 ? '-mt-px' : ''
-                } ${
-                  isActive
-                    ? 'z-10 border-cobalt/80'
-                    : 'z-0 border-gridline hover:z-[5] hover:border-cobalt/35'
-                }`}
+                } ${isActive ? 'z-10' : 'z-0 hover:z-[5]'}`}
               >
-                {/* Stippled halftone texture smoothly fades in when active */}
-                <img
+                {/* Stippled halftone texture fades smoothly */}
+                <motion.img
                   src={STIPPLE_BG}
                   alt=""
                   aria-hidden="true"
                   referrerPolicy="no-referrer"
-                  className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] select-none motion-reduce:transition-none ${
-                    isActive ? 'opacity-95' : 'opacity-0'
-                  }`}
+                  initial={false}
+                  animate={{ opacity: isActive ? 0.95 : 0 }}
+                  transition={{ duration: 0.42, ease: EASE_SILK }}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
                 />
 
-                {/* Persistent trigger header row */}
+                {/* Persistent trigger header row — fixed vertical height eliminates layout jump */}
                 <button
                   id={triggerId}
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => setActiveId(item.id)}
-                  className={`relative z-10 flex w-full cursor-pointer items-center justify-between gap-6 px-6 text-left transition-[padding,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cobalt sm:px-7 motion-reduce:transition-none ${
-                    isActive
-                      ? 'pt-6 pb-2 sm:pt-7 sm:pb-2'
-                      : 'min-h-[72px] py-5 hover:bg-ice/45 sm:min-h-[82px] sm:py-6'
+                  onClick={() => activateImmediate(item.id)}
+                  className={`relative z-10 flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cobalt sm:min-h-[78px] sm:px-7 ${
+                    isActive ? '' : 'transition-colors duration-200 hover:bg-ice/40'
                   }`}
                 >
                   <span className="shrink-0 font-mono text-[12px] tracking-[0.04em] text-cobalt tabular-nums">
                     {item.index}
                   </span>
-                  <span
-                    className={`font-serif text-[clamp(1.5rem,2.1vw,1.9rem)] leading-none font-normal tracking-[-0.015em] text-cobalt transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                      isActive
-                        ? 'pointer-events-none -translate-x-2 opacity-0'
-                        : 'translate-x-0 opacity-100'
-                    }`}
+                  <motion.span
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 0 : 1,
+                      x: isActive ? -10 : 0,
+                    }}
+                    transition={{ duration: 0.28, ease: EASE_SILK }}
+                    className="pointer-events-none font-serif text-[clamp(1.5rem,2.1vw,1.9rem)] leading-none font-normal tracking-[-0.015em] text-cobalt will-change-transform"
                   >
                     {item.title}
-                  </span>
+                  </motion.span>
                 </button>
 
-                {/* Collapsible smooth grid-row panel */}
-                <div
+                {/* GPU-smoothed expandable panel */}
+                <motion.div
                   id={panelId}
                   role="region"
                   aria-labelledby={triggerId}
-                  data-open={isActive}
                   aria-hidden={!isActive}
-                  className="service-panel-grid relative z-10"
+                  initial={false}
+                  animate={{
+                    height: isActive ? 'auto' : 0,
+                    opacity: isActive ? 1 : 0,
+                  }}
+                  transition={{
+                    height: { duration: 0.46, ease: EASE_SILK },
+                    opacity: {
+                      duration: isActive ? 0.34 : 0.2,
+                      ease: EASE_SILK,
+                    },
+                  }}
+                  className="relative z-10 overflow-hidden"
                 >
-                  <div className="overflow-hidden">
-                    <div
-                      className={`grid grid-cols-1 gap-6 px-6 pt-1 pb-6 transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:grid-cols-[1fr_minmax(220px,46%)] sm:items-end sm:gap-7 sm:px-7 sm:pt-2 sm:pb-7 lg:px-8 lg:pb-8 motion-reduce:transition-none ${
-                        isActive ? 'translate-y-0' : 'translate-y-3'
-                      }`}
+                  <div className="grid grid-cols-1 gap-6 px-6 pt-0 pb-6 sm:grid-cols-[1fr_minmax(220px,46%)] sm:items-end sm:gap-7 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        y: isActive ? 0 : 12,
+                        opacity: isActive ? 1 : 0,
+                      }}
+                      transition={{
+                        duration: 0.38,
+                        delay: isActive ? 0.06 : 0,
+                        ease: EASE_SILK,
+                      }}
+                      className="flex flex-col justify-end pb-1 will-change-transform"
                     >
-                      <div className="flex flex-col justify-end pb-1">
-                        <h3 className="font-serif text-[clamp(1.75rem,2.4vw,2.2rem)] leading-[1.08] font-normal tracking-[-0.02em] text-cobalt">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 max-w-[280px] font-mono text-[12.5px] leading-[1.62] text-cobalt/95">
-                          {item.description}
-                        </p>
-                      </div>
+                      <h3 className="font-serif text-[clamp(1.75rem,2.4vw,2.2rem)] leading-[1.08] font-normal tracking-[-0.02em] text-cobalt">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 max-w-[280px] font-mono text-[12.5px] leading-[1.62] text-cobalt/95">
+                        {item.description}
+                      </p>
+                    </motion.div>
 
-                      <div className="aspect-[4/3] w-full">
-                        <ServicePreviewImage item={item} />
-                      </div>
+                    <div className="aspect-[4/3] w-full">
+                      <ServicePreviewImage item={item} isActive={isActive} />
                     </div>
                   </div>
-                </div>
-              </article>
+                </motion.div>
+              </motion.article>
             );
           })}
         </div>

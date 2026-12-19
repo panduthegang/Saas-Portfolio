@@ -138,26 +138,8 @@
   will-change: transform;
 }
 
-.service-panel-grid {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 440ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-panel-grid[data-open="true"] {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .image-shimmer::after {
     animation: none;
-  }
-
-  .service-panel-grid {
-    transition: none;
   }
 }
