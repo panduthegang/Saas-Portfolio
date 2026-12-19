@@ -22,6 +22,7 @@ const SOCIAL_LINKS = [
 const MAIN_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
   { label: 'Case Study', href: '#case-study' },
   { label: 'Insights & Wins', href: '#blogs' },
   { label: 'Contact', href: 'mailto:harshsrathod959@gmail.com' },

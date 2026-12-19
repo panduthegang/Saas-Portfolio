@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HACKATHON_INSIGHTS, type HackathonInsight } from '../data/insights';
 import { ArrowUpRight, CloseIcon } from './Icons';
 
@@ -9,7 +9,16 @@ function CertificateImage({
   item: HackathonInsight;
   className?: string;
 }) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
+  }, [item.imageSrc]);
 
   if (hasError) {
     return (
@@ -24,14 +33,30 @@ function CertificateImage({
   }
 
   return (
-    <img
-      src={item.imageSrc}
-      alt={item.imageAlt}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <>
+      {!isLoaded && (
+        <span
+          aria-hidden="true"
+          className="image-shimmer absolute inset-0 z-10 h-full w-full rounded-[6px]"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={item.imageSrc}
+        alt={item.imageAlt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => {
+          setIsLoaded(true);
+          setHasError(true);
+        }}
+        className={`${className ?? ''} transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          isLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </>
   );
 }
 
@@ -189,7 +214,7 @@ export function InsightsSection() {
               </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#eef2f9] p-3 sm:p-6">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#eef2f9] p-3 sm:p-6">
               <CertificateImage
                 item={activeCertificate}
                 className="max-h-[68vh] w-auto max-w-full rounded-[8px] object-contain shadow-sm"
