@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-paper: #f4f3ef;
+  --color-cobalt: #004bb8;
+  --color-cobalt-deep: #003a91;
+  --color-ice: #edf4fc;
+  --color-gridline: #e3e1d9;
+  --color-signal: #e85324;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-cobalt);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    font-family: var(--font-mono);
+  }
+}
+
+.bg-header-stripe {
+  background-color: var(--color-ice);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 75, 184, 0.04) 0px,
+    rgba(0, 75, 184, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.availability-halo {
+  box-shadow: 0 0 0 4px rgba(240, 90, 40, 0.16), 0 0 10px 1px rgba(240, 90, 40, 0.28);
+}
