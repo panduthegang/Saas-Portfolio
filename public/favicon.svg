@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Harsh Rathod">
+  <rect width="64" height="64" rx="14" fill="#004bb8" />
+  <rect x="3" y="3" width="58" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" />
+  <text
+    x="30"
+    y="42"
+    text-anchor="middle"
+    fill="#f4f3ef"
+    font-family="Georgia, 'Instrument Serif', 'Times New Roman', serif"
+    font-size="30"
+    font-weight="400"
+    letter-spacing="-1.5"
+  >HR</text>
+  <path
+    d="M50 13.5 L51.4 17.6 L55.5 19 L51.4 20.4 L50 24.5 L48.6 20.4 L44.5 19 L48.6 17.6 Z"
+    fill="#edf4fc"
+  />
+</svg>
