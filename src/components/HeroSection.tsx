@@ -146,10 +146,7 @@ export function HeroSection() {
         {/* Bottom Row: 6-column editorial info strip */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6">
           {/* Col 1: Capabilities list */}
-          <div
-            id="about"
-            className="flex min-h-[168px] flex-col justify-center rounded-[16px] border border-gridline bg-paper px-7 py-7 lg:min-h-[220px] lg:px-5 xl:min-h-[238px] xl:px-6"
-          >
+          <div className="flex min-h-[168px] flex-col justify-center rounded-[16px] border border-gridline bg-paper px-7 py-7 lg:min-h-[220px] lg:px-5 xl:min-h-[238px] xl:px-6">
             <ul className="space-y-1.5 font-mono text-[12.5px] leading-[1.6] tracking-[0.01em] text-cobalt">
               {CAPABILITIES.map((skill) => (
                 <li key={skill} className="whitespace-nowrap">
