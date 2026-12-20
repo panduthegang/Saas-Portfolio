@@ -1,4 +1,5 @@
 import { AboutSection } from '../components/AboutSection';
+import { CaseStudiesSection } from '../components/CaseStudiesSection';
 import { HeroSection } from '../components/HeroSection';
 import { InsightsSection } from '../components/InsightsSection';
 import { ServicesSection } from '../components/ServicesSection';
@@ -8,6 +9,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <CaseStudiesSection />
       <AboutSection />
       <StatisticsSection />
       <ServicesSection />

@@ -82,6 +82,7 @@ export interface ProjectHighlight {
   subtitle: string;
   stack: string;
   summary: string;
+  liveUrl: string;
 }
 
 export const KEY_PROJECTS: readonly ProjectHighlight[] = [
@@ -90,7 +91,8 @@ export const KEY_PROJECTS: readonly ProjectHighlight[] = [
     subtitle: 'Real-Time Fake News Detection System',
     stack: 'React.js · TypeScript · Firebase · Gemini API · Serper · i18n',
     summary:
-      'Multilingual verification platform supporting Hindi, Marathi, and Gujarati with 85%+ accuracy, timeline visualization, voice recognition, and sub-second responses on Vercel and Firebase.',
+      'Dual hackathon winner (1st at Code The Cloud & 1st Runner Up at SuPrathon 2K25). Multilingual verification supporting Hindi, Marathi, and Gujarati with 85%+ accuracy, timeline visualization, and voice input.',
+    liveUrl: 'https://verifai-by-house-stark.vercel.app/',
   },
   {
     name: 'Prompt Vault',
@@ -98,6 +100,7 @@ export const KEY_PROJECTS: readonly ProjectHighlight[] = [
     stack: 'React.js · TypeScript · Supabase · React Router · Framer Motion',
     summary:
       'Personal dashboard with folders, soft-delete, and image storage, paired with a community snapshot library, live Realtime notifications, admin tools, and OTP password reset.',
+    liveUrl: 'https://www.prompt-vault.in/',
   },
   {
     name: 'Coding Hustlers',
@@ -105,6 +108,7 @@ export const KEY_PROJECTS: readonly ProjectHighlight[] = [
     stack: 'React.js · TypeScript · Firebase Auth · Tailwind CSS · Gemini API',
     summary:
       'Interview practice platform featuring personalized questions, automated feedback, real-time code evaluation with progress analytics, and role-based access control.',
+    liveUrl: 'https://coding-hustlers.vercel.app/',
   },
 ] as const;
 

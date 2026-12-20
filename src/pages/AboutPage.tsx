@@ -271,11 +271,30 @@ export function AboutPage() {
               key={project.name}
               className="flex h-full flex-col rounded-[16px] border border-gridline bg-white p-6 sm:p-7"
             >
-              <span className="font-mono text-[11px] tracking-[0.05em] text-cobalt/70 tabular-nums">
-                0{idx + 1}
-              </span>
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-[11px] tracking-[0.05em] text-cobalt/70 tabular-nums">
+                  0{idx + 1}
+                </span>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${project.name} live site`}
+                  className="group inline-flex items-center gap-1 font-mono text-[11px] font-medium tracking-[0.04em] whitespace-nowrap text-cobalt underline-offset-4 transition-opacity hover:underline hover:opacity-80"
+                >
+                  <span>LIVE</span>
+                  <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
               <h3 className="mt-3 font-serif text-[28px] leading-tight font-normal tracking-[-0.015em] text-cobalt">
-                {project.name}
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline underline-offset-4"
+                >
+                  {project.name}
+                </a>
               </h3>
               <p className="mt-1 font-mono text-[11.5px] text-cobalt/80">
                 {project.subtitle}

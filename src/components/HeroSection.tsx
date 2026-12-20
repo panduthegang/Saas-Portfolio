@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import promptVaultImg from '../assets/images/prompt_vault_showcase_1797750671178.jpg';
 import { formatMumbaiTime } from '../utils/time';
 import { ArrowUpRight, GridCusp } from './Icons';
 
@@ -11,7 +12,7 @@ const CAPABILITIES = [
 
 const STIPPLE_BG = '/assets/hero-stipple-bg.jpg';
 const PORTRAIT_IMG = '/assets/harsh-portrait.jpg';
-const ORRISE_IMG = '/assets/orrise-fragrance.jpg';
+const PROMPT_VAULT_URL = 'https://www.prompt-vault.in/';
 
 const DESKTOP_CUSPS = [
   'left-[16.6667%]',
@@ -84,10 +85,7 @@ export function HeroSection() {
           </article>
 
           {/* Right Card: Featured Case Study */}
-          <article
-            id="case-study"
-            className="relative order-3 flex min-h-[280px] overflow-hidden rounded-[16px] border border-gridline bg-paper lg:min-h-[430px] xl:min-h-[465px]"
-          >
+          <article className="relative order-3 flex min-h-[280px] overflow-hidden rounded-[16px] border border-gridline bg-paper lg:min-h-[430px] xl:min-h-[465px]">
             <img
               src={STIPPLE_BG}
               alt=""
@@ -98,11 +96,13 @@ export function HeroSection() {
             <div className="relative z-10 flex w-full flex-col justify-between gap-7 p-7 sm:flex-row sm:items-center sm:p-8 lg:gap-4 lg:p-7 xl:p-9">
               <div className="flex flex-col justify-between gap-6 sm:h-[188px] sm:w-[54%] lg:h-[180px] xl:h-[205px]">
                 <h2 className="font-serif text-[clamp(1.2rem,1.42vw,1.55rem)] leading-[1.14] font-normal tracking-[-0.015em] text-cobalt">
-                  Crafting Orrisé: A Study in
-                  <br className="hidden lg:inline" /> Fragrance Identity
+                  Prompt Vault: Prompts,
+                  <br className="hidden lg:inline" /> Skills &amp; Links
                 </h2>
                 <a
-                  href="#case-study"
+                  href={PROMPT_VAULT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex min-h-[44px] w-fit items-center gap-2 font-mono text-[11.5px] font-medium tracking-[0.06em] whitespace-nowrap text-cobalt transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
                 >
                   <span>SEE PROJECT</span>
@@ -111,14 +111,16 @@ export function HeroSection() {
               </div>
 
               <a
-                href="#case-study"
-                aria-label="Orrisé fragrance identity case study"
-                className="group w-full shrink-0 overflow-hidden rounded-[14px] bg-[#dbe4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:w-[44%]"
+                href={PROMPT_VAULT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Prompt Vault live site"
+                className="group w-full shrink-0 overflow-hidden rounded-[14px] bg-[#072A19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:w-[44%]"
               >
                 <div className="aspect-[4/4.6] w-full overflow-hidden rounded-[14px]">
                   <img
-                    src={ORRISE_IMG}
-                    alt="Orrisé violet glass perfume bottle standing in rippled water surrounded by lavender"
+                    src={promptVaultImg}
+                    alt="Layered dark archival index cards inside a forest emerald tray with lime-yellow Prompts, emerald Links, and Knowledge divider tabs"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
