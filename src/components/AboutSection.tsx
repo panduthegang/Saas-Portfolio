@@ -1,10 +1,46 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import {
+  motion,
+  type MotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ABOUT_STATEMENT, ABOUT_VALUES } from '../data/about';
 
 const EASE_SILK: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const WORDS = ABOUT_STATEMENT.split(/\s+/);
+
+interface ScrollWordProps {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}
+
+function ScrollWord({ word, progress, range }: ScrollWordProps) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+
+  return (
+    <motion.span style={{ opacity }} className="will-change-[opacity]">
+      {word}
+    </motion.span>
+  );
+}
 
 export function AboutSection() {
+  const statementRef = useRef<HTMLParagraphElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: statementRef,
+    offset: ['start 0.85', 'end 0.45'],
+  });
+
+  const total = WORDS.length;
+  // Slightly overlapping windows keep adjacent words gliding like ink across a page
+  const windowSpan = Math.min(0.14, 1.8 / total);
+
   return (
     <section
       id="about"
@@ -45,16 +81,28 @@ export function AboutSection() {
           </ul>
         </motion.div>
 
-        {/* Right Column: Large Editorial Statement in Instrument Serif */}
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.52, delay: 0.06, ease: EASE_SILK }}
+        {/* Right Column: Scroll-Scrubbed Word-by-Word Ink Reveal Statement */}
+        <p
+          ref={statementRef}
           className="font-serif text-[clamp(1.85rem,3vw,2.9rem)] leading-[1.2] font-normal tracking-[-0.02em] text-cobalt lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
-          {ABOUT_STATEMENT}
-        </motion.p>
+          {prefersReducedMotion
+            ? ABOUT_STATEMENT
+            : WORDS.map((word, idx) => {
+                const start = (idx / total) * (1 - windowSpan);
+                const end = Math.min(1, start + windowSpan);
+                return (
+                  <span key={`${word}-${idx}`}>
+                    <ScrollWord
+                      word={word}
+                      progress={scrollYProgress}
+                      range={[start, end]}
+                    />
+                    {idx < total - 1 ? ' ' : ''}
+                  </span>
+                );
+              })}
+        </p>
 
         {/* CTA: Below statement on mobile, beneath values on desktop */}
         <motion.div
