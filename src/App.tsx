@@ -6,6 +6,7 @@ import { HeroSection } from './components/HeroSection';
 import { InsightsSection } from './components/InsightsSection';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ServicesSection } from './components/ServicesSection';
+import { StatisticsSection } from './components/StatisticsSection';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -21,6 +22,7 @@ export default function App() {
         <Header />
         <main className="flex-1">
           <HeroSection />
+          <StatisticsSection />
           <ServicesSection />
           <InsightsSection />
         </main>
